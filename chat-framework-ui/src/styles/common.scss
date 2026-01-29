@@ -1,0 +1,137 @@
+// 全局变量
+@use './variables.scss' as *;
+// ele样式覆盖
+@use './element-ui.scss' as *;
+// 顶部右侧显示
+@use './top.scss' as *;
+// 导航标签
+@use './tags.scss' as *;
+// 工具类函数
+@use './mixin.scss' as *;
+// rem 混合宏
+@use './mixins/rem.scss' as *;
+// 侧面导航栏
+@use './sidebar.scss' as *;
+//主题
+@use './theme/index.scss' as *;
+//通用配置
+@use './normalize.scss' as *;
+//图标配置
+@use './iconfont.scss' as *;
+//登录样式
+@use './login.scss' as *;
+//适配
+@use './media.scss' as *;
+//页面公共样式
+@use 'chat/dialogue/index.scss' as *;
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+* {
+    outline: none;
+}
+
+.avue-sidebar,
+.avue-top,
+.avue-logo,
+.avue-layout .login-logo,
+.avue-main {
+    transition: all 0.3s;
+}
+
+.avue-layout {
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+
+    &--horizontal {
+        flex-direction: column;
+
+        .avue-sidebar {
+            width: 100%;
+            height: $top_height;
+            display: flex;
+
+            .avue-menu,
+            .el-menu-item,
+            .el-sub-menu__title {
+                height: $top_height;
+                line-height: $top_height;
+            }
+
+            .is-active:before {
+                display: none;
+            }
+        }
+
+        .avue-logo {
+            width: $sidebar_width;
+        }
+    }
+}
+
+.avue-contail {
+    width: 100%;
+    height: 100%;
+    background: #f0f2f5;
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+
+.avue--collapse {
+    .avue-sidebar,
+    .avue-logo {
+        width: $sidebar_collapse;
+    }
+}
+
+.avue-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex: 1;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #f0f2f5;
+}
+
+#avue-view {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 10px;
+}
+
+.avue-view {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.avue-footer {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    text-align: center;
+
+    .copyright {
+        color: #666;
+        font-size: 12px;
+    }
+}
+
+.mac_bg {
+    background-image: url('/img/bg.jpg');
+    background-color: #000;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+//滚动条样式
+@include scrollBar;

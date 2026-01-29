@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.diup.chat.dao.AgentDialogueTaskNodeMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="convMessageResultMap" type="com.diup.chat.pojo.entity.AgentDialogueTaskNode">
+        <result column="id" property="id"/>
+        <result column="message_id" property="messageId"/>
+        <result column="node_name" property="nodeName"/>
+
+        <result column="node_component" property="nodeComponent"/>
+        <result column="node_order" property="nodeOrder"/>
+        <result column="node_input" property="nodeInput"/>
+        <result column="node_output" property="nodeOutput"/>
+<!--        <result column="extend1" property="extend1"/>-->
+        <result column="extend2" property="extend2"/>
+        <result column="extend3" property="extend3"/>
+        <result column="extend4" property="extend4"/>
+        <result column="extend5" property="extend5"/>
+        <result column="extend6" property="extend6"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <select id="getTaskNodeNextOrder" resultType="Integer">
+        SELECT
+            IFNULL(max(a.node_order),-1)+1
+        FROM
+            agent_dialogue_task_node a
+        where a.message_id = #{messageId} AND a.is_deleted=0 AND a.status=1;
+    </select>
+
+</mapper>

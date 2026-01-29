@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.diup.chat.dao.AgentPromptInfoMapper">
+	<select id="selectPromptByMenuId" resultType="com.diup.chat.pojo.vo.PromptVO">
+		SELECT p.id, p.content, p.desc
+        FROM agent_prompt_menu_rel rel
+        LEFT JOIN agent_prompt_info p ON rel.prompt_id = p.id
+        WHERE rel.is_deleted = '0' AND p.is_deleted = '0'
+        <if test="menuId != null">
+            AND rel.menu_id = #{menuId}
+        </if>
+        ORDER BY rel.sort ASC
+	</select>
+
+	<select id="selectPromptByMenuPath" resultType="com.diup.chat.pojo.vo.PromptVO">
+		SELECT p.id, p.content, p.desc
+		FROM agent_prompt_menu_rel rel
+		LEFT JOIN agent_prompt_info p ON rel.prompt_id = p.id AND rel.is_deleted = '0'
+		LEFT JOIN blade_menu menu ON rel.menu_id = menu.id AND menu.is_deleted = '0'
+		WHERE p.is_deleted = '0'
+		<if test="menuPath != null">
+			AND menu.path = #{menuPath}
+		</if>
+		ORDER BY rel.sort ASC
+	</select>
+</mapper>

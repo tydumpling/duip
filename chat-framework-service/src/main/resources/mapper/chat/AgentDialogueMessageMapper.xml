@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.diup.chat.dao.AgentDialogueMessageMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="convMessageResultMap" type="com.diup.chat.pojo.entity.AgentDialogueMessage">
+        <result column="id" property="id"/>
+        <result column="message_source" property="messageSource"/>
+        <result column="message_content" property="messageContent"/>
+        <result column="message_order" property="messageOrder"/>
+        <result column="end_status" property="endStatus"/>
+        <result column="message_status" property="messageStatus"/>
+        <result column="pre_message_id" property="preMessageId"/>
+        <result column="extend5" property="extend5"/>
+        <result column="extend6" property="extend6"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <!-- 更新消息状态 -->
+    <update id="updateMessageStatus">
+        UPDATE agent_dialogue_message
+        SET message_status = #{status}
+        WHERE id = #{messageId}
+    </update>
+
+    <select id="getMessageNextOrder" resultType="Integer">
+        SELECT IFNULL(max(a.message_order), -1) + 1
+        FROM agent_dialogue_message a
+        where a.dialogue_id = #{dialogueId}
+          AND a.is_deleted = 0
+          AND a.status = 1;
+    </select>
+    <select id="listByOrder" resultType="com.diup.chat.pojo.entity.AgentDialogueMessage">
+        SELECT *
+        FROM agent_dialogue_message a
+        WHERE a.dialogue_id = #{dialogueId}
+          AND a.is_deleted = 0
+          AND a.status = 1
+          AND a.message_content is not null
+        ORDER BY a.message_order,
+                 case when a.message_source = 'user' then 1 else 2 end;
+    </select>
+    <select id="listByMessageId" resultType="com.diup.chat.pojo.entity.AgentDialogueMessage">
+        select *
+        from agent_dialogue_message a
+        where dialogue_id =
+              (select dialogue_id
+               from agent_dialogue_message a
+               where a.id = #{messageId})
+          and message_order &lt;&gt;
+              (select message_order
+               from agent_dialogue_message a
+               where a.id = #{messageId})
+          and message_source = 'user'
+          and message_content is not null
+        order by create_time desc limit 5
+    </select>
+    <select id="selectByPreMessage" resultType="com.diup.chat.pojo.entity.AgentDialogueMessage">
+        select *
+        from agent_dialogue_message
+        where pre_message_id = #{preMessageId}
+        limit 1
+    </select>
+
+</mapper>
